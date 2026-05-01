@@ -4,8 +4,14 @@ import {
   isMainModule,
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
+import * as Sentry from '@sentry/node';
 import express from 'express';
 import { join } from 'node:path';
+
+Sentry.init({
+  dsn: process.env['SENTRY_DSN'] || '',
+  tracesSampleRate: 1.0,
+});
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -35,15 +41,15 @@ app.use(
   }),
 );
 
+Sentry.setupExpressErrorHandler(app);
+
 /**
  * Handle all other requests by rendering the Angular application.
  */
 app.use((req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
+    .then((response) => (response ? writeResponseToNodeResponse(response, res) : next()))
     .catch(next);
 });
 
