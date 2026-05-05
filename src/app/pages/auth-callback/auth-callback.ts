@@ -1,0 +1,29 @@
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService } from '../../auth/auth.service';
+
+@Component({
+  selector: 'app-auth-callback',
+  template: `<p>Authenticating...</p>`,
+})
+export class AuthCallbackComponent implements OnInit {
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
+  ngOnInit(): void {
+    const token = this.route.snapshot.queryParamMap.get('token') ?? '';
+
+    if (!token) {
+      this.router.navigateByUrl('/login');
+      return;
+    }
+
+    try {
+      this.authService.handleCallback(token);
+      this.router.navigateByUrl('/dashboard');
+    } catch {
+      this.router.navigateByUrl('/login');
+    }
+  }
+}
