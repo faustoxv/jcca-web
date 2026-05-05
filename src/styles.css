@@ -1,3 +1,100 @@
-/* You can add global styles to this file, and also import other style files */
-
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  /* ── Typography ──────────────────────────────── */
+  --font-sans: 'Lato';
+
+  --blur-header: 25px;
+
+  /* ── Navy / Sidebar ──────────────────────────── */
+  --color-navy-900: #1e293b;
+  --color-navy-800: #1f3e57;
+  --color-navy-750: #2c3647;
+  --color-navy-700: #2b3647;
+  --color-navy-650: #3d4758;
+  --color-navy-600: #3d5372;
+  --color-navy-overlay: #3d5372b0;
+  --color-navy-subtle: #3d53721a;
+
+  /* ── Primary blue (acciones, CTAs) ───────────── */
+  --color-primary-600: #235baa;
+  --color-primary-100: #235baa24;
+  --color-primary-light: #cbdcf5;
+
+  /* ── Accent blue (highlights, active) ────────── */
+  --color-accent-500: #29abe2;
+  --color-accent-200: #29abe269;
+  --color-accent-50: #29abe208;
+
+  /* ── Surfaces / Backgrounds ──────────────────── */
+  --color-surface-50: #f9fbfc;
+  --color-surface-100: #f8fafc;
+  --color-surface-200: #f1f5f9;
+  --color-surface-300: #e2e8f0;
+  --color-surface-400: #dde7f0;
+
+  /* ── Text / UI grays ─────────────────────────── */
+  --color-slate-400: #b4c4d9;
+  --color-slate-500: #778eb4;
+  --color-slate-600: #728297;
+  --color-slate-700: #a0adbf;
+
+  /* ── White con opacidad ──────────────────────── */
+  --color-white-35: #ffffff59;
+  --color-white-0: #ffffff00;
+
+  /* ── Status ──────────────────────────────────── */
+  --color-success: #10b981;
+  --color-purple-500: #a815fc;
+  --color-purple-50: #a815fc26;
+  --color-red-600: #cf2626;
+}
+
+@layer base {
+  body {
+    @apply font-sans;
+  }
+}
+
+@layer base {
+  ::view-transition-old(root) {
+    animation: 120ms ease-out both fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 180ms ease-in both fade-in;
+  }
+
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer utilities {
+  .text-2xs {
+    font-size: 10px;
+    line-height: 14px;
+  }
+
+  .icon-mask {
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+}
