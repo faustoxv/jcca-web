@@ -1,0 +1,19 @@
+<div class="bg-white border border-surface-300 rounded-xl p-5 h-full">
+  <p class="text-sm font-bold text-navy-900">{{ title() }}</p>
+  <p class="text-xs text-accent-500 mb-2">{{ subtitle() }}</p>
+  @if (isBrowser) {
+    <apx-chart
+      [series]="series()"
+      [chart]="chartConfig"
+      [xaxis]="xaxisConfig()"
+      [yaxis]="yaxisConfig"
+      [stroke]="strokeConfig"
+      [fill]="fillConfig"
+      [colors]="colors"
+      [dataLabels]="dataLabelsConfig"
+      [grid]="gridConfig"
+      [tooltip]="tooltipConfig"
+      [legend]="legendConfig"
+    />
+  }
+</div>

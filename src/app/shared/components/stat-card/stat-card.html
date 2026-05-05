@@ -1,0 +1,25 @@
+<div
+  class="bg-navy-700 rounded-2xl px-5 py-5 flex flex-col gap-4 hover:bg-navy-650 hover:cursor-pointer"
+>
+  <!-- Icon -->
+  <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-white/10">
+    @if (variant() !== '') {
+      <span
+        class="w-4 h-4 block icon-mask"
+        [class.bg-accent-500]="variant() === 'blue' || variant() === 'teal'"
+        [class.bg-red-600]="variant() === 'red'"
+        [class.bg-success]="variant() === 'green'"
+        [style.maskImage]="'url(' + iconUrl() + ')'"
+        [style.webkitMaskImage]="'url(' + iconUrl() + ')'"
+      ></span>
+    } @else {
+      <img [src]="iconUrl()" class="w-4 h-4" alt="" />
+    }
+  </div>
+
+  <!-- Value + Label -->
+  <div>
+    <p class="text-2xl font-bold text-white leading-tight">{{ value() }}</p>
+    <p class="text-xs text-slate-400 mt-1">{{ label() }}</p>
+  </div>
+</div>

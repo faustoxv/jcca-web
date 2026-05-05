@@ -1,0 +1,31 @@
+<div class="bg-white border border-surface-300 rounded-xl p-5 h-full flex flex-col">
+  <p class="text-sm font-bold text-navy-900">{{ title() }}</p>
+  <p class="text-xs text-accent-500 mb-2">{{ subtitle() }}</p>
+
+  <div class="flex flex-col items-center flex-1">
+    @if (isBrowser) {
+      <apx-chart
+        [series]="series()"
+        [chart]="chartConfig"
+        [labels]="labels()"
+        [colors]="colors()"
+        [plotOptions]="plotOptionsConfig()"
+        [legend]="legendConfig"
+        [dataLabels]="dataLabelsConfig"
+      />
+    }
+
+    <!-- Custom legend -->
+    <div class="w-full mt-2 flex flex-col gap-1">
+      @for (item of data(); track item.label) {
+        <div class="flex items-center justify-between text-xs" data-legend-item>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full shrink-0" [style.background]="item.color"></span>
+            <span class="text-slate-600">{{ item.label }}</span>
+          </div>
+          <span class="font-semibold text-navy-900">{{ item.value }}%</span>
+        </div>
+      }
+    </div>
+  </div>
+</div>
