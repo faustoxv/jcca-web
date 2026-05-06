@@ -33,10 +33,11 @@ export class AuthService {
     return !!this.getToken();
   }
 
-  login(): void {
-    this.http
-      .get<{ redirectUrl: string }>(`${environment.apiUrl}/api/Saml/login`)
-      .subscribe(({ redirectUrl }) => (window.location.href = redirectUrl));
+  login(options?: { onError?: () => void }): void {
+    this.http.get<{ redirectUrl: string }>(`${environment.apiUrl}/api/Saml/login`).subscribe({
+      next: ({ redirectUrl }) => (window.location.href = redirectUrl),
+      error: () => options?.onError?.(),
+    });
   }
 
   handleCallback(token: string): void {

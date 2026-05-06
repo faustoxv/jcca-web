@@ -15,7 +15,7 @@ export class AuthCallbackComponent implements OnInit {
     const token = this.route.snapshot.queryParamMap.get('token') ?? '';
 
     if (!token) {
-      this.router.navigateByUrl('/login');
+      this.router.navigate(['/login'], { queryParams: { error: 'no_token' } });
       return;
     }
 
@@ -23,7 +23,7 @@ export class AuthCallbackComponent implements OnInit {
       this.authService.handleCallback(token);
       this.router.navigateByUrl('/dashboard');
     } catch {
-      this.router.navigateByUrl('/login');
+      this.router.navigate(['/login'], { queryParams: { error: 'auth_failed' } });
     }
   }
 }

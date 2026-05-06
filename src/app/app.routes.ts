@@ -12,6 +12,7 @@ export const routes: Routes = [
     path: '',
     component: AuthLayoutComponent,
     children: [
+      { path: '', redirectTo: 'login', pathMatch: 'full' },
       { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
       { path: 'auth/callback', component: AuthCallbackComponent },
     ],
