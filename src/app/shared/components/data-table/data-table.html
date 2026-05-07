@@ -1,0 +1,63 @@
+<table class="w-full text-sm border-collapse">
+  <thead>
+    <tr class="border-b border-surface-200">
+      @for (col of columns(); track col.key) {
+        <th
+          class="text-left px-6 py-3 text-2xs font-semibold text-slate-500 uppercase tracking-wider whitespace-nowrap"
+          [class]="col.headerClass ?? ''"
+        >
+          {{ col.header }}
+        </th>
+      }
+      <th class="w-16 px-4 py-3"></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track $index) {
+      <tr class="border-b border-surface-100 hover:bg-surface-50 group transition-colors">
+        @for (col of columns(); track col.key) {
+          <td class="px-6 py-4" [class]="col.cellClass ?? ''">
+            @if (col.cellTemplate) {
+              <ng-container
+                [ngTemplateOutlet]="col.cellTemplate"
+                [ngTemplateOutletContext]="{ $implicit: row }"
+              />
+            } @else {
+              {{ col.cell?.(row) }}
+            }
+          </td>
+        }
+        <td class="px-4 py-4 text-right">
+          <button
+            (click)="rowAction.emit(row)"
+            class="w-8 h-8 rounded-full bg-primary-600 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
+            title="View details"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+              />
+            </svg>
+          </button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td
+          [attr.colspan]="columns().length + 1"
+          class="px-6 py-16 text-center text-slate-400 text-sm"
+        >
+          No results found.
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

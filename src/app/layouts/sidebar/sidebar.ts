@@ -52,10 +52,14 @@ export class SidebarComponent {
   protected userMenuOpen = signal(false);
 
   protected navItems = computed(() => {
-    const roles = this.authService.currentUser()?.roles ?? ['admin'];
+    const roles = (this.authService.currentUser()?.roles ?? []).map((r) => r.toLowerCase());
+    const isAdmin = roles.includes('admin');
     return NAV_ITEMS.filter(
       (item) =>
-        !item.roles || item.roles.length === 0 || roles.some((r) => item.roles!.includes(r)),
+        isAdmin ||
+        !item.roles ||
+        item.roles.length === 0 ||
+        roles.some((r) => item.roles!.map((ir) => ir.toLowerCase()).includes(r)),
     );
   });
 

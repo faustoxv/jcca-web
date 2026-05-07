@@ -1,0 +1,99 @@
+<div class="bg-white rounded-xl border border-surface-300 px-6 py-4">
+  <div class="flex items-end gap-3 flex-wrap">
+    <!-- Search -->
+    <div class="flex flex-col gap-1.5 flex-1 min-w-48">
+      <label class="text-2xs font-semibold text-slate-500 uppercase tracking-wider">Search</label>
+      <div class="relative">
+        <svg
+          class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path stroke-linecap="round" d="m21 21-4.35-4.35" />
+        </svg>
+        <input
+          type="text"
+          [value]="search()"
+          (input)="setSearch($any($event.target).value)"
+          placeholder="Search by ID, program or person..."
+          class="w-full pl-8 pr-3 h-9 text-sm border border-surface-300 rounded-lg bg-surface-50 text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-200 focus:border-accent-500 transition-colors"
+        />
+      </div>
+    </div>
+
+    <!-- Predefined List -->
+    <div class="flex flex-col gap-1.5 min-w-36">
+      <label class="text-2xs font-semibold text-slate-500 uppercase tracking-wider"
+        >Predefined List</label
+      >
+      <select
+        class="h-9 px-3 text-sm border border-surface-300 rounded-lg bg-surface-50 text-navy-900 focus:outline-none focus:ring-2 focus:ring-accent-200 focus:border-accent-500 transition-colors cursor-pointer"
+      >
+        <option value="">All Lists</option>
+      </select>
+    </div>
+
+    <!-- Program -->
+    <div class="flex flex-col gap-1.5 min-w-40">
+      <label class="text-2xs font-semibold text-slate-500 uppercase tracking-wider">Program</label>
+      <select
+        [value]="selectedProgram()"
+        (change)="setProgram($any($event.target).value)"
+        class="h-9 px-3 text-sm border border-surface-300 rounded-lg bg-surface-50 text-navy-900 focus:outline-none focus:ring-2 focus:ring-accent-200 focus:border-accent-500 transition-colors cursor-pointer"
+      >
+        <option value="">All Programs</option>
+        @for (prog of programs(); track prog) {
+          <option [value]="prog">{{ prog }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Category -->
+    <div class="flex flex-col gap-1.5 min-w-36">
+      <label class="text-2xs font-semibold text-slate-500 uppercase tracking-wider">Category</label>
+      <select
+        [value]="selectedCategory()"
+        (change)="setCategory($any($event.target).value)"
+        class="h-9 px-3 text-sm border border-surface-300 rounded-lg bg-surface-50 text-navy-900 focus:outline-none focus:ring-2 focus:ring-accent-200 focus:border-accent-500 transition-colors cursor-pointer"
+      >
+        <option value="">All Categories</option>
+        @for (cat of categories(); track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Date Range -->
+    <div class="flex flex-col gap-1.5">
+      <label class="text-2xs font-semibold text-slate-500 uppercase tracking-wider"
+        >Date Range</label
+      >
+      <div class="flex items-center gap-1.5">
+        <input
+          type="date"
+          [value]="dateFrom()"
+          (change)="setDateFrom($any($event.target).value)"
+          class="h-9 px-3 text-sm border border-surface-300 rounded-lg bg-surface-50 text-navy-900 focus:outline-none focus:ring-2 focus:ring-accent-200 focus:border-accent-500 transition-colors w-36"
+        />
+        <span class="text-slate-400 text-xs select-none">—</span>
+        <input
+          type="date"
+          [value]="dateTo()"
+          (change)="setDateTo($any($event.target).value)"
+          class="h-9 px-3 text-sm border border-surface-300 rounded-lg bg-surface-50 text-navy-900 focus:outline-none focus:ring-2 focus:ring-accent-200 focus:border-accent-500 transition-colors w-36"
+        />
+      </div>
+    </div>
+
+    <!-- Reset -->
+    <button
+      (click)="reset()"
+      class="text-sm text-accent-500 hover:text-primary-600 font-semibold whitespace-nowrap h-9 px-1 transition-colors cursor-pointer"
+    >
+      Reset filters
+    </button>
+  </div>
+</div>
