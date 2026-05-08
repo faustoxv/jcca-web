@@ -25,6 +25,7 @@
   /* ── Accent blue (highlights, active) ────────── */
   --color-accent-500: #29abe2;
   --color-accent-200: #29abe269;
+  --color-accent-100: #94a3b8;
   --color-accent-50: #29abe208;
 
   /* ── Surfaces / Backgrounds ──────────────────── */
@@ -39,10 +40,18 @@
   --color-slate-500: #778eb4;
   --color-slate-600: #728297;
   --color-slate-700: #a0adbf;
+  --color-muted: #94a3b8;
+  --color-subtle: #64748b;
 
   /* ── White con opacidad ──────────────────────── */
   --color-white-35: #ffffff59;
   --color-white-0: #ffffff00;
+
+  /* ── Borders / Dividers ─────────────────────── */
+  --color-blue-gray-100: #617d9417;
+
+  /* ── Shadows ────────────────────────────────── */
+  --shadow-card: 0px 7px 43px #617d9417;
 
   /* ── Status ──────────────────────────────────── */
   --color-success: #10b981;
