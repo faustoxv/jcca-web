@@ -6,6 +6,7 @@ import { LoginComponent } from './pages/login/login';
 import { AuthCallbackComponent } from './pages/auth-callback/auth-callback';
 import { DashboardComponent } from './pages/dashboard/dashboard';
 import { IncidentFeedComponent } from './pages/incident-feed/incident-feed';
+import { IncidentDetailComponent } from './pages/incident-detail/incident-detail';
 
 export const routes: Routes = [
   {
@@ -25,6 +26,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
       { path: 'incidents', component: IncidentFeedComponent },
+      { path: 'incidents/:id', component: IncidentDetailComponent },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

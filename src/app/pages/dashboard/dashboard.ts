@@ -1,28 +1,85 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { AuthService } from '../../auth/auth.service';
 import { LayoutService } from '../../layouts/layout.service';
-import { StatCardComponent, StatCardVariant } from '../../shared/components/stat-card/stat-card';
-import { TrendChartComponent } from '../../shared/components/trend-chart/trend-chart';
+import { StatCardComponent, StatCardData } from '../../shared/components/stat-card/stat-card';
+import { RecentIncidentsComponent } from '../../shared/components/recent-incidents/recent-incidents';
 import { StageDonutChartComponent } from '../../shared/components/stage-donut-chart/stage-donut-chart';
-import { TrendDataPoint, StageDataPoint } from '../../shared/models/dashboard.models';
+import { StageDataPoint } from '../../shared/models/dashboard.models';
+import { User } from '../../shared/models/user.models';
+import { Incident } from '../../shared/models/incident.models';
 
-interface StatCard {
-  value: string;
-  label: string;
-  iconUrl: string;
-  variant: StatCardVariant;
-}
+const MOCK_INCIDENTS: Incident[] = [
+  {
+    id: 'INC-402',
+    program: 'JCCA Main',
+    categories: ['Safety', 'Physical Abuse'],
+    personsInvolved: ['Alice Abby', 'Bobbie Barney'],
+    stage: 'Creation',
+    date: '2026-04-29',
+  },
+  {
+    id: 'INC-001',
+    program: 'JCCA Main',
+    categories: ['Safety', 'Medical'],
+    personsInvolved: ['Charlie Conroy', 'Mike Morales'],
+    stage: 'Incident Detail',
+    date: '2026-04-28',
+  },
+  {
+    id: 'INC-398',
+    program: 'Community Center',
+    categories: ['Behavioral'],
+    personsInvolved: ['Sarah Jenkins', 'David Ross'],
+    stage: 'Review',
+    date: '2026-04-27',
+  },
+  {
+    id: 'INC-395',
+    program: 'Housing Support',
+    categories: ['Safety', 'Physical Abuse'],
+    personsInvolved: ['Kevin Smith', 'Laura Vance'],
+    stage: 'Follow Up',
+    date: '2026-04-26',
+  },
+  {
+    id: 'INC-391',
+    program: 'Youth Services',
+    categories: ['Property', 'Physical Abuse'],
+    personsInvolved: ['Robert Miller', 'Elena Fox'],
+    stage: 'Compliance & PQ',
+    date: '2026-04-25',
+  },
+  {
+    id: 'INC-388',
+    program: 'Employment Aid',
+    categories: ['Physical Abuse', 'Safety'],
+    personsInvolved: ['Charles Cooper', 'Mike Morales'],
+    stage: 'Creation',
+    date: '2026-04-24',
+  },
+  {
+    id: 'INC-385',
+    program: 'JCCA Main',
+    categories: ['Safety', 'Physical Abuse'],
+    personsInvolved: ['Charles Cooper', 'Mike Morales'],
+    stage: 'Incident Detail',
+    date: '2026-04-23',
+  },
+];
 
 @Component({
   selector: 'app-dashboard',
-  imports: [StatCardComponent, TrendChartComponent, StageDonutChartComponent],
+  imports: [StatCardComponent, RecentIncidentsComponent, StageDonutChartComponent],
   templateUrl: './dashboard.html',
 })
 export class DashboardComponent implements OnInit {
   protected authService = inject(AuthService);
   private layout = inject(LayoutService);
 
-  protected stats: StatCard[] = [
+  protected users = signal<User[]>([]);
+  protected recentIncidents = MOCK_INCIDENTS;
+
+  protected stats: StatCardData[] = [
     {
       value: '42',
       label: 'Active Investigations',
@@ -31,24 +88,19 @@ export class DashboardComponent implements OnInit {
     },
     { value: '87', label: 'Incident Volume', iconUrl: '/icons/info-icon.svg', variant: 'red' },
     {
-      value: '94.2%',
-      label: 'Resolution Rate',
-      iconUrl: '/icons/check-icon.svg',
-      variant: 'green',
+      value: '3.2d',
+      subValue: 'AVG',
+      label: 'Incident Resolution Time',
+      iconUrl: '/icons/clock-icon.svg',
+      variant: '',
     },
-    { value: '3.2d', label: 'AVG Resolution Time', iconUrl: '/icons/clock-icon.svg', variant: '' },
-  ];
-
-  protected trendData: TrendDataPoint[] = [
-    { month: 'Apr', incidents: 22, investigations: 18 },
-    { month: 'May', incidents: 60, investigations: 28 },
-    { month: 'Jun', incidents: 45, investigations: 25 },
-    { month: 'Jul', incidents: 38, investigations: 22 },
-    { month: 'Aug', incidents: 42, investigations: 21 },
-    { month: 'Sep', incidents: 35, investigations: 24 },
-    { month: 'Oct', incidents: 30, investigations: 22 },
-    { month: 'Nov', incidents: 28, investigations: 20 },
-    { month: 'Dec', incidents: 25, investigations: 19 },
+    {
+      value: '1.5d',
+      subValue: 'AVG',
+      label: 'Investigation Resolution Time',
+      iconUrl: '/icons/clock-icon.svg',
+      variant: '',
+    },
   ];
 
   protected stageData: StageDataPoint[] = [
@@ -67,5 +119,9 @@ export class DashboardComponent implements OnInit {
       switchPlaces: false,
       darkHeader: true,
     });
+  }
+
+  protected onViewAll(): void {
+    // TODO: navigate to incidents page
   }
 }

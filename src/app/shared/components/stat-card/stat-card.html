@@ -3,23 +3,28 @@
 >
   <!-- Icon -->
   <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-white/10">
-    @if (variant() !== '') {
+    @if (stat().variant && stat().variant !== '') {
       <span
         class="w-4 h-4 block icon-mask"
-        [class.bg-accent-500]="variant() === 'blue' || variant() === 'teal'"
-        [class.bg-red-600]="variant() === 'red'"
-        [class.bg-success]="variant() === 'green'"
-        [style.maskImage]="'url(' + iconUrl() + ')'"
-        [style.webkitMaskImage]="'url(' + iconUrl() + ')'"
+        [class.bg-accent-500]="stat().variant === 'blue' || stat().variant === 'teal'"
+        [class.bg-red-600]="stat().variant === 'red'"
+        [class.bg-success]="stat().variant === 'green'"
+        [style.maskImage]="'url(' + stat().iconUrl + ')'"
+        [style.webkitMaskImage]="'url(' + stat().iconUrl + ')'"
       ></span>
     } @else {
-      <img [src]="iconUrl()" class="w-4 h-4" alt="" />
+      <img [src]="stat().iconUrl" class="w-4 h-4" alt="" />
     }
   </div>
 
   <!-- Value + Label -->
   <div>
-    <p class="text-2xl font-bold text-white leading-tight">{{ value() }}</p>
-    <p class="text-xs text-slate-400 mt-1">{{ label() }}</p>
+    <p class="text-xl font-bold text-white leading-tight">
+      {{ stat().value }}
+      @if (stat().subValue) {
+        <span class="text-sm!">{{ stat().subValue }}</span>
+      }
+    </p>
+    <p class="text-xs text-slate-400 mt-1">{{ stat().label }}</p>
   </div>
 </div>
