@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="11.5" height="6.121" viewBox="0 0 11.5 6.121">
   <g id="Group_6" data-name="Group 6" transform="translate(-1.25 -6.939)">
-    <path id="Path_4" data-name="Path 4" d="M4,8,2,10l2,2" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
-    <path id="Path_5" data-name="Path 5" d="M2,12H12" transform="translate(0 -2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Path_4" data-name="Path 4" d="M10,8 12,10 10,12" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Path_5" data-name="Path 5" d="M2,10H12" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
   </g>
 </svg>

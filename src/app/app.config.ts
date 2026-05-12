@@ -49,16 +49,18 @@ const unauthorizedInterceptor: HttpInterceptorFn = (req, next) => {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withViewTransitions()),
+    provideRouter(
+      routes,
+      withViewTransitions({
+        skipInitialTransition: true,
+        onViewTransitionCreated: ({ transition }) => {
+          transition.ready.catch(() => {});
+        },
+      }),
+    ),
     provideClientHydration(withEventReplay()),
     provideHttpClient(withFetch(), withInterceptors([authInterceptor, unauthorizedInterceptor])),
-    provideAppInitializer(() => {
-      const auth = inject(AuthService);
-      const platformId = inject(PLATFORM_ID);
-      if (isPlatformBrowser(platformId)) {
-        auth.initFromStorage();
-      }
-    }),
+    provideAppInitializer(() => inject(AuthService).restoreSession()),
     { provide: ErrorHandler, useValue: Sentry.createErrorHandler() },
     { provide: Sentry.TraceService, deps: [Router] },
   ],

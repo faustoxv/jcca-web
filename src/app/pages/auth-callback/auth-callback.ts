@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../auth/auth.service';
 
 @Component({
@@ -11,7 +12,7 @@ export class AuthCallbackComponent implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     const token = this.route.snapshot.queryParamMap.get('token') ?? '';
 
     if (!token) {
@@ -21,6 +22,7 @@ export class AuthCallbackComponent implements OnInit {
 
     try {
       this.authService.handleCallback(token);
+      await firstValueFrom(this.authService.getAuthUserData());
       this.router.navigateByUrl('/dashboard');
     } catch {
       this.router.navigate(['/login'], { queryParams: { error: 'auth_failed' } });

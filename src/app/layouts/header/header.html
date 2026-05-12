@@ -1,8 +1,11 @@
-<header class="flex shrink-0 h:auto md:h-20">
-  <div class="flex flex-col w-full bg-navy-900 border-b border-surface-300 h-auto md:h-12">
+<header class="flex shrink-0">
+  <div
+    class="flex flex-col w-full bg-navy-900 h-12"
+    [class]="layout.darkHeader() ? '' : 'border-b border-surface-300'"
+  >
     <div
       [class]="layout.darkHeader() ? 'bg-navy-900' : 'bg-white/90'"
-      class="w-full rounded-tl-4xl mt-4 px-4 sm:px-10 py-4 flex items-center justify-between h-21 backdrop-blur-sm"
+      class="w-full rounded-tl-4xl mt-4 px-4 sm:px-10 py-4 flex items-center justify-between h-21 shrink-0 backdrop-blur-sm"
     >
       <!-- Title + Breadcrumb -->
       <div class="flex" [class]="layout.switchPlaces() ? 'flex-col-reverse' : 'flex-col'">
@@ -93,7 +96,7 @@
     </div>
     <!-- Actions for mobile -->
     <div
-      class="flex items-center gap-10 justify-between p-4"
+      class="md:hidden flex items-center gap-10 justify-between p-4"
       [class]="layout.darkHeader() ? 'bg-navy-900' : 'bg-white/90'"
     >
       @if (layout.showBackButton()) {
