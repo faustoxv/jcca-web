@@ -7,7 +7,7 @@ import { LayoutService } from '../layout.service';
 export interface NavItem {
   label: string;
   route: string;
-  roles?: string[];
+  module?: string;
   iconUrl: string;
 }
 
@@ -20,23 +20,25 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: 'Incidents',
     route: '/incidents',
+    module: 'Incidents',
     iconUrl: '/icons/info-icon.svg',
   },
   {
     label: 'Investigations',
     route: '/investigations',
+    module: 'Investigations',
     iconUrl: '/icons/search-icon.svg',
   },
   {
-    label: 'Directory',
-    route: '/directory',
-    roles: ['admin', 'supervisor'],
+    label: 'Persons',
+    route: '/persons',
+    module: 'Persons',
     iconUrl: '/icons/people-icon.svg',
   },
   {
     label: 'Configuration',
     route: '/configuration',
-    roles: ['admin'],
+    module: 'Configuration',
     iconUrl: '/icons/gear-icon.svg',
   },
 ];
@@ -51,20 +53,13 @@ export class SidebarComponent {
   protected layout = inject(LayoutService);
   protected userMenuOpen = signal(false);
 
-  protected navItems = computed(() => {
-    const roles = (this.authService.currentUser()?.roles ?? []).map((r) => r.toLowerCase());
-    const isAdmin = roles.includes('admin');
-    return NAV_ITEMS.filter(
-      (item) =>
-        isAdmin ||
-        !item.roles ||
-        item.roles.length === 0 ||
-        roles.some((r) => item.roles!.map((ir) => ir.toLowerCase()).includes(r)),
-    );
-  });
+  protected navItems = computed(() =>
+    NAV_ITEMS.filter((item) => !item.module || this.authService.hasModuleAccess(item.module)),
+  );
 
   get userInitials(): string {
-    const name = this.authService.currentUser()?.name ?? '';
+    const user = this.authService.currentUser();
+    const name = user?.name ?? user?.email ?? '';
     return name
       .split(' ')
       .slice(0, 2)
