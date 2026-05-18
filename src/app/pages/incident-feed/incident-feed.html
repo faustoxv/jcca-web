@@ -13,19 +13,7 @@
 
 <ng-template #personsTpl let-inc>
   <div class="flex items-center gap-2">
-    <svg
-      class="w-4 h-4 text-slate-400 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.75"
-      viewBox="0 0 24 24"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
-      />
-    </svg>
+    <img src="/icons/persons-icon.svg" class="w-4 h-4 shrink-0" alt="" />
     <span class="text-slate-600 text-sm">{{ inc.personsInvolved.join(', ') }}</span>
   </div>
 </ng-template>
@@ -41,77 +29,19 @@
 </ng-template>
 
 <!-- Page layout -->
-<div class="flex flex-col h-full bg-surface-100 p-6 gap-4">
+<div class="flex flex-col h-full bg-surface-100 px-4 sm:px-10 py-6 gap-4">
   <app-filter-bar
     [programs]="programs"
     [categories]="categories"
     (filtersChange)="onFiltersChange($event)"
   />
 
-  <div class="flex-1 bg-white rounded-xl border border-surface-300 flex flex-col min-h-0">
-    <div class="overflow-auto flex-1">
-      <app-data-table
-        [columns]="columns()"
-        [rows]="pageIncidents()"
-        (rowAction)="onRowAction($event)"
-      />
-    </div>
-
-    <!-- Pagination -->
-    <div class="border-t border-surface-200 px-6 py-3 flex items-center justify-between shrink-0">
-      <span class="text-sm text-slate-500">
-        @if (filteredIncidents().length > 0) {
-          Showing {{ rangeStart() }}–{{ rangeEnd() }} of {{ filteredIncidents().length }} results
-        } @else {
-          No results
-        }
-      </span>
-
-      <div class="flex items-center gap-1">
-        <button
-          (click)="goToPage(1)"
-          [disabled]="currentPage() === 1"
-          class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 text-sm hover:bg-surface-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-        >
-          «
-        </button>
-
-        <button
-          (click)="goToPage(currentPage() - 1)"
-          [disabled]="currentPage() === 1"
-          class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 text-sm hover:bg-surface-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-        >
-          ‹
-        </button>
-
-        @for (page of visiblePages(); track page) {
-          <button
-            (click)="goToPage(page)"
-            [class.bg-primary-600]="page === currentPage()"
-            [class.text-white]="page === currentPage()"
-            [class.text-slate-600]="page !== currentPage()"
-            class="w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer"
-          >
-            {{ page }}
-          </button>
-        }
-
-        <button
-          (click)="goToPage(currentPage() + 1)"
-          [disabled]="currentPage() === totalPages()"
-          class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 text-sm hover:bg-surface-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-        >
-          ›
-        </button>
-
-        <button
-          (click)="goToPage(totalPages())"
-          [disabled]="currentPage() === totalPages()"
-          class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 text-sm hover:bg-surface-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-        >
-          »
-        </button>
-      </div>
-    </div>
+  <div class="flex-1 bg-white rounded-xl border border-slate-100 overflow-auto">
+    <app-data-table
+      [columns]="columns()"
+      [rows]="filteredIncidents()"
+      [pageSize]="7"
+      (rowAction)="onRowAction($event)"
+    />
   </div>
 </div>

@@ -34,6 +34,7 @@
   --color-surface-200: #f1f5f9;
   --color-surface-300: #e2e8f0;
   --color-surface-400: #dde7f0;
+  --color-surface-400-alpha: #dde7f040;
 
   /* ── Text / UI grays ─────────────────────────── */
   --color-slate-400: #b4c4d9;
@@ -49,6 +50,7 @@
 
   /* ── Borders / Dividers ─────────────────────── */
   --color-blue-gray-100: #617d9417;
+  --color-blue-gray-200: #617d9429;
 
   /* ── Shadows ────────────────────────────────── */
   --shadow-card: 0px 7px 43px #617d9417;
@@ -61,8 +63,23 @@
 }
 
 @layer base {
+  html {
+    font-size: 16px;
+  }
+
   body {
     @apply font-sans;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select {
+    @apply h-11 px-3 text-xs border border-surface-400 rounded-lg bg-white text-navy-900
+           placeholder:text-slate-400 transition-colors
+           focus:outline-none focus:ring-2 focus:ring-accent-200 focus:border-accent-500;
+  }
+
+  select {
+    @apply appearance-none cursor-pointer;
   }
 }
 
@@ -93,6 +110,24 @@
 }
 
 @layer utilities {
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-in {
+    animation: slide-up 200ms ease-out both;
+  }
+
+  .h-header {
+    height: 84px;
+  }
+
   .text-2xs {
     font-size: 10px;
     line-height: 14px;

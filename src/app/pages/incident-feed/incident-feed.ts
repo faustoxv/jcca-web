@@ -184,8 +184,6 @@ const MOCK_INCIDENTS: Incident[] = [
   },
 ];
 
-const PAGE_SIZE = 7;
-
 @Component({
   selector: 'app-incident-feed',
   imports: [FilterBarComponent, DataTableComponent],
@@ -194,7 +192,6 @@ const PAGE_SIZE = 7;
 export class IncidentFeedComponent implements OnInit {
   private layout = inject(LayoutService);
 
-  protected readonly PAGE_SIZE = PAGE_SIZE;
   protected readonly programs = ALL_PROGRAMS;
   protected readonly categories = ALL_CATEGORIES;
 
@@ -227,8 +224,6 @@ export class IncidentFeedComponent implements OnInit {
     dateFrom: '',
     dateTo: '',
   });
-  protected currentPage = signal(1);
-
   protected filteredIncidents = computed(() => {
     const { search, program, category, dateFrom, dateTo } = this.filters();
     const q = search.toLowerCase().trim();
@@ -249,37 +244,12 @@ export class IncidentFeedComponent implements OnInit {
     });
   });
 
-  protected totalPages = computed(() =>
-    Math.max(1, Math.ceil(this.filteredIncidents().length / PAGE_SIZE)),
-  );
-
-  protected pageIncidents = computed(() => {
-    const page = Math.min(this.currentPage(), this.totalPages());
-    const start = (page - 1) * PAGE_SIZE;
-    return this.filteredIncidents().slice(start, start + PAGE_SIZE);
-  });
-
-  protected visiblePages = computed(() => {
-    const total = this.totalPages();
-    const current = this.currentPage();
-    const start = Math.max(1, Math.min(current - 2, total - 4));
-    const end = Math.min(total, start + 4);
-    const pages: number[] = [];
-    for (let i = start; i <= end; i++) pages.push(i);
-    return pages;
-  });
-
-  protected rangeStart = computed(() => (this.currentPage() - 1) * PAGE_SIZE + 1);
-  protected rangeEnd = computed(() =>
-    Math.min(this.currentPage() * PAGE_SIZE, this.filteredIncidents().length),
-  );
-
   ngOnInit(): void {
     this.layout.set({
       title: 'Incident Feed',
       breadcrumb: 'Monitor and manage JCCA incident reports.',
-      showBackButton: true,
-      switchPlaces: true,
+      showBackButton: false,
+      switchPlaces: false,
       darkHeader: false,
       headerAction: {
         label: 'New Incident',
@@ -291,11 +261,6 @@ export class IncidentFeedComponent implements OnInit {
 
   protected onFiltersChange(filters: FilterState): void {
     this.filters.set(filters);
-    this.currentPage.set(1);
-  }
-
-  protected goToPage(page: number): void {
-    this.currentPage.set(Math.max(1, Math.min(page, this.totalPages())));
   }
 
   protected onRowAction(incident: Incident): void {

@@ -1,0 +1,53 @@
+<div class="relative">
+  <!-- Trigger -->
+  <button
+    type="button"
+    (click)="toggle()"
+    class="w-full flex items-center justify-between gap-2 h-11 px-3 text-xs border rounded-lg bg-white cursor-pointer transition-colors"
+    [ngClass]="
+      open()
+        ? 'border-accent-500 ring-2 ring-accent-200'
+        : error() && !value()
+          ? 'border-red-400 ring-2 ring-red-100'
+          : 'border-surface-400 hover:bg-surface-50'
+    "
+  >
+    <span class="truncate" [ngClass]="selectedLabel() ? 'text-navy-900' : 'text-slate-400'">
+      {{ selectedLabel() || placeholder() }}
+    </span>
+    <img
+      src="/icons/chevron-down-icon.svg"
+      class="w-3.5 h-3.5 shrink-0 transition-transform duration-150"
+      [ngClass]="open() ? 'rotate-180' : ''"
+      alt=""
+    />
+  </button>
+
+  <!-- Dropdown panel — fixed so it escapes any overflow container -->
+  @if (open()) {
+    <div
+      class="fixed z-200 bg-white rounded-xl border border-surface-300 shadow-lg overflow-hidden py-1"
+      [style.top.px]="dropdownTop()"
+      [style.left.px]="dropdownLeft()"
+      [style.width.px]="dropdownWidth()"
+    >
+      @for (opt of options(); track opt.value) {
+        <button
+          type="button"
+          (click)="select(opt.value)"
+          class="w-full text-left px-4 py-2.5 text-xs transition-colors cursor-pointer"
+          [ngClass]="
+            opt.value === value()
+              ? 'bg-accent-50 text-accent-500 font-medium'
+              : 'text-navy-900 hover:bg-surface-100'
+          "
+        >
+          {{ opt.label }}
+        </button>
+      }
+      @if (!options().length) {
+        <div class="px-4 py-3 text-xs text-slate-400">No options available</div>
+      }
+    </div>
+  }
+</div>

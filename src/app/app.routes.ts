@@ -7,6 +7,11 @@ import { AuthCallbackComponent } from './pages/auth-callback/auth-callback';
 import { DashboardComponent } from './pages/dashboard/dashboard';
 import { IncidentFeedComponent } from './pages/incident-feed/incident-feed';
 import { IncidentDetailComponent } from './pages/incident-detail/incident-detail';
+import { ConfigurationComponent } from './pages/configuration/configuration';
+import { ProgramsComponent } from './pages/configuration/programs/programs';
+import { CategoriesComponent } from './pages/configuration/categories/categories';
+import { DataElementsComponent } from './pages/configuration/data-elements/data-elements';
+import { RollupTaxonomiesComponent } from './pages/configuration/rollup-taxonomies/rollup-taxonomies';
 
 export const routes: Routes = [
   {
@@ -27,6 +32,17 @@ export const routes: Routes = [
       { path: 'dashboard', component: DashboardComponent },
       { path: 'incidents', component: IncidentFeedComponent },
       { path: 'incidents/:id', component: IncidentDetailComponent },
+      {
+        path: 'configuration',
+        component: ConfigurationComponent,
+        children: [
+          { path: '', redirectTo: 'programs', pathMatch: 'full' },
+          { path: 'programs', component: ProgramsComponent },
+          { path: 'categories', component: CategoriesComponent },
+          { path: 'data-elements', component: DataElementsComponent },
+          { path: 'rollup-taxonomies', component: RollupTaxonomiesComponent },
+        ],
+      },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },
